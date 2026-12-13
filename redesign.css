@@ -15,7 +15,7 @@ footer .brand img{width:180px}
 
 .values,.governance-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
 .governance-flow>div:nth-child(-n+2){border-bottom:0;border-right:1px solid #ffffff20}
-.board img{width:100%;object-fit:cover;object-position:50% 23%}
+
 .allocation-panel{min-width:0}
 .surplus-calculator{margin:0 0 14px;padding:18px 20px}
 .surplus-calculator-heading,.surplus-calculator-footer{gap:10px;flex-wrap:wrap}
@@ -33,4 +33,8 @@ footer .brand img{width:180px}
 .steps article{min-height:0}
 .programme-copy h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .programme-copy h3 .programme-status{display:inline-block;padding:7px 13px;border-radius:999px;background:#f7df94;color:#283d29;font-family:inherit;font-size:.875rem;font-weight:600;line-height:1.25;letter-spacing:0;white-space:nowrap}
-.board img{height:auto;aspect-ratio:auto;object-fit:contain;align-self:center}
+/* Use Francis’s original frame for each board portrait. */
+.board-photo{position:relative;width:100%;aspect-ratio:1080/789;overflow:hidden;border-radius:18px;grid-column:1;grid-row:1/3;align-self:center}
+.board .board-photo img{position:absolute;top:0;left:0;display:block;width:100%;max-width:none;height:auto;border-radius:0}
+.board .board-photo--kehinde img{width:234.29%;left:-56.7%;top:-52.35%}
+.board .board-photo--adewumi img{width:270%;left:-98%;top:-94%}
