@@ -12,3 +12,12 @@ document.querySelector('#interest-form').addEventListener('submit',event=>{event
 (()=>{const track=document.querySelector('.steps'),prev=document.querySelector('[data-journey-prev]'),next=document.querySelector('[data-journey-next]');if(!track||!prev||!next)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function sync(){prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-2}function move(direction){const card=track.querySelector('article');track.scrollBy({left:direction*(card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap)),behavior:reduced.matches?'instant':'smooth'})}prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync()})();
 // Reflect the visible section in the existing navigation.
 if('IntersectionObserver'in window){const sectionLinks=[...document.querySelectorAll('#navigation a')];const activeObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sectionLinks.forEach(link=>{const active=link.hash==='#'+entry.target.id;link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}})},{rootMargin:'-15% 0px -55% 0px',threshold:0});sectionLinks.forEach(link=>{const section=document.querySelector(link.hash);if(section)activeObserver.observe(section)})}
+
+const scrollTopLink = document.querySelector('.scroll-top');
+function syncScrollTopLink() {
+  const hide = window.scrollY < 320;
+  if (scrollTopLink.hidden !== hide) scrollTopLink.hidden = hide;
+}
+window.addEventListener('scroll', syncScrollTopLink, {passive:true});
+window.addEventListener('pageshow', syncScrollTopLink);
+syncScrollTopLink();

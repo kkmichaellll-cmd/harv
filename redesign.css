@@ -38,3 +38,10 @@ footer .brand img{width:180px}
 .board .board-photo img{position:absolute;top:0;left:0;display:block;width:100%;max-width:none;height:auto;border-radius:0}
 .board .board-photo--kehinde img{width:234.29%;left:-56.7%;top:-52.35%}
 .board .board-photo--adewumi img{width:270%;left:-98%;top:-94%}
+
+.scroll-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#183d2d;color:white;border:1px solid #ffffff80;box-shadow:0 4px 16px #102e2340;transition:background .2s,color .2s}
+.scroll-top[hidden]{display:none}
+.scroll-top svg{width:24px;height:24px}
+.scroll-top:hover,.scroll-top:focus-visible{color:#183d2d;background:#efbd48}
+.scroll-top:focus-visible{outline:3px solid #183d2d;outline-offset:3px}
+.footer-bottom{padding-right:60px}
